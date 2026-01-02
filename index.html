@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楓之谷經驗值全對照表 - 卜吉力版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        
+        :root {
+            --boji-pink: #ffb7b2;
+            --boji-yellow: #fff9db;
+            --boji-cream: #fff5eb;
+            --boji-mint: #b2f2bb;
+            --boji-coral: #ff8b94;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--boji-cream);
+            margin: 0;
+            color: #5d4037;
+            /* 移除 overflow-hidden，讓網頁可以正常捲動 */
+        }
+
+        .bg-boji-gradient {
+            background: linear-gradient(135deg, #ffb7b2 0%, #ffdac1 100%);
+        }
+        
+        .bubble-shadow {
+            box-shadow: 0 8px 0px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-rounded {
+            border-radius: 2.5rem;
+        }
+
+        /* 輸入框美化 */
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input {
+            border: 3px solid transparent;
+            background-color: white;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        input:focus {
+            border-color: var(--boji-pink);
+            outline: none;
+        }
+
+        /* 標籤貼紙風格 */
+        .tag-sticker {
+            background: white;
+            border: 2px solid #fce4ec;
+            border-radius: 1rem;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: 900;
+            color: #ff8b94;
+        }
+
+        /* 表格樣式 */
+        .full-table {
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            width: 100%;
+        }
+        .full-table tr {
+            background-color: rgba(255, 255, 255, 0.7);
+            transition: all 0.2s;
+        }
+        .full-table tr:hover {
+            background-color: white;
+            transform: scale(1.01);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .full-table td {
+            padding: 16px;
+        }
+        .full-table td:first-child { border-radius: 1.5rem 0 0 1.5rem; }
+        .full-table td:last-child { border-radius: 0 1.5rem 1.5rem 0; }
+
+        /* 置頂控制台 */
+        .sticky-dashboard {
+            position: sticky;
+            top: 1rem;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 lg:p-10">
+
+    <!-- 標題 -->
+    <header class="max-w-4xl mx-auto mb-8 flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm border-4 border-pink-100 text-3xl">
+            🍁
+        </div>
+        <div>
+            <h1 class="text-3xl font-black text-[#5d4037]">楓之谷經驗值全書</h1>
+            <p class="text-pink-300 font-bold tracking-widest text-xs uppercase mt-1">Full Experience Database - PoJiLi Style</p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- 控制台區塊 -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- 左：進度計算 -->
+            <div class="bg-white/90 card-rounded p-8 bubble-shadow border-4 border-white">
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="tag-sticker">STATUS</span>
+                    <h2 class="text-lg font-black text-[#5d4037]">我的等級進度</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center">
+                            <label class="text-xs font-black text-gray-300 mb-2 block uppercase">目前等級</label>
+                            <input type="number" id="startLvl" value="111" 
+                                class="w-full py-4 rounded-3xl font-black text-center text-gray-700 text-xl shadow-sm">
+                        </div>
+                        <div class="text-center">
+                            <label class="text-xs font-black text-gray-300 mb-2 block uppercase">目標等級</label>
+                            <input type="number" id="endLvl" value="112" 
+                                class="w-full py-4 rounded-3xl font-black text-center text-gray-700 text-xl shadow-sm">
+                        </div>
+                    </div>
+
+                    <div class="bg-pink-50/50 p-5 rounded-[2rem] border-2 border-dashed border-pink-100">
+                        <label class="text-xs font-black text-pink-300 mb-2 block text-center uppercase italic">目前累積經驗值 (Current EXP)</label>
+                        <input type="number" id="currentExpInput" value="3000000"
+                            class="w-full px-6 py-4 rounded-full font-black text-[#5d4037] font-mono text-center text-2xl tracking-tighter shadow-inner">
+                    </div>
+
+                    <!-- 進度條 -->
+                    <div class="bg-boji-gradient card-rounded p-6 text-white shadow-lg relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-end mb-3">
+                                <div>
+                                    <p class="text-[11px] font-black opacity-80 uppercase tracking-widest">升級完成度</p>
+                                    <span id="levelProgressPct" class="text-5xl font-black italic">0%</span>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] font-black opacity-60">距離升級還差</p>
+                                    <p id="remainingExpText" class="text-base font-black font-mono">0</p>
+                                </div>
+                            </div>
+                            <div class="w-full bg-white/30 rounded-full h-5 p-1">
+                                <div id="levelProgressBar" class="bg-white h-full transition-all duration-1000 ease-out rounded-full shadow-lg" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <span class="absolute -right-4 -bottom-4 text-8xl opacity-10">🐾</span>
+                    </div>
+
+                    <div class="flex justify-between items-center px-6 py-4 bg-gray-50 rounded-3xl">
+                        <span class="text-xs font-black text-gray-300 uppercase tracking-widest">總共尚需經驗值</span>
+                        <span id="calcResult" class="text-xl font-black text-pink-400 font-mono tracking-tighter">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右：狩獵模擬 -->
+            <div class="flex flex-col gap-6">
+                <div class="bg-white/90 card-rounded p-8 bubble-shadow border-4 border-white flex-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="tag-sticker">MONSTER</span>
+                        <h2 class="text-lg font-black text-[#5d4037]">還要打幾隻呢？</h2>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-black text-gray-300 mb-2 block uppercase">選擇目標</label>
+                                <select id="monsterSelect" class="w-full px-5 py-4 bg-gray-50 border-none rounded-3xl text-sm font-black text-[#5d4037] appearance-none shadow-sm cursor-pointer">
+                                    <option value="custom">-- 自訂數值 --</option>
+                                    <option value="190">👻 死靈 (190)</option>
+                                    <option value="2000">📻 大音響 (2k)</option>
+                                    <option value="4500" selected>🦖 骨龍 (4.5k)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-black text-gray-300 mb-2 block uppercase">單隻 EXP</label>
+                                <input type="number" id="customMonsterExp" 
+                                    class="w-full px-5 py-4 bg-gray-50 border-none rounded-3xl text-sm font-black font-mono shadow-sm">
+                            </div>
+                        </div>
+
+                        <div class="bg-green-100/50 p-8 rounded-[2.5rem] border-4 border-white flex items-center justify-between shadow-inner">
+                            <div>
+                                <p class="text-xs font-black text-green-400 uppercase leading-none mb-2">努力衝刺！</p>
+                                <p class="text-xs text-gray-400 font-bold italic">再打下這些怪就能升到 <span id="nextLvlDisplay" class="text-green-500 font-black">--</span> 級</p>
+                            </div>
+                            <div class="text-right">
+                                <span id="killCountResult" class="text-5xl font-black font-mono tracking-tighter text-green-500">0</span>
+                                <span class="text-sm font-black ml-1 text-green-200 uppercase tracking-widest">Kills</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 搜尋 -->
+                <div class="relative">
+                    <input type="number" id="searchInput" placeholder="點擊這裡搜尋等級 (1~200)..." 
+                        class="w-full px-12 py-6 bg-white border-4 border-white rounded-[2rem] bubble-shadow font-black text-sm text-gray-500 placeholder-pink-100">
+                    <i class="fa-solid fa-rocket absolute left-5 top-1/2 -translate-y-1/2 text-pink-200"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 表格區塊：完全展開 -->
+        <section class="bg-white/40 card-rounded p-4 border-4 border-white">
+            <div class="px-8 py-4 flex items-center justify-between text-[11px] font-black text-pink-200 uppercase tracking-[0.2em] mb-4">
+                <div class="w-20 text-center">LV. 等級</div>
+                <div class="flex-1 text-right">升級所需經驗 (Next Exp)</div>
+                <div class="w-40 text-right hidden sm:block">從 LV.1 累計</div>
+            </div>
+
+            <table class="full-table">
+                <tbody id="expTableBody">
+                    <!-- JS 生成所有 200 等級數據 -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 opacity-30 text-xs font-bold uppercase tracking-widest">
+        MapleStory BoJiLi Exp Chart - Handcrafted with Love 🦴
+    </footer>
+
+    <script>
+        const expData = [0, 0, 15, 34, 57, 92, 135, 372, 560, 840, 1242, 1716, 2360, 3216, 4200, 5460, 7050, 8840, 11040, 13716, 16680, 20216, 24402, 28980, 34320, 40512, 47216, 54900, 63666, 73080, 83720, 95700, 108480, 122760, 138666, 155540, 174216, 194832, 216600, 240500, 266682, 294216, 324240, 356916, 391160, 428280, 468450, 510420, 555680, 604416, 655200, 709716, 748608, 789631, 832902, 878545, 926689, 977471, 1031036, 1087536, 1147132, 1209994, 1276301, 1346242, 1420016, 1497832, 1579913, 1666492, 1757815, 1854143, 1955750, 2062925, 2175973, 2295216, 2410993, 2553663, 2693603, 2841212, 2996910, 3161140, 3334370, 3517093, 3709829, 3913127, 4127566, 4353756, 4592341, 4844001, 5109452, 5389449, 5684790, 5996316, 6324914, 6671519, 7037118, 7422752, 7829518, 8258575, 8711144, 9188514, 9692044, 10223168, 10783397, 11374327, 11997640, 12655110, 13348610, 14080113, 14851703, 15665576, 16524049, 17429566, 18384706, 19392187, 20454878, 21575805, 22758159, 24005306, 25320796, 26708375, 28171993, 29715818, 31344244, 33061908, 34873700, 36784778, 38800583, 40926854, 43169645, 45535341, 48030677, 50662758, 53439077, 56367538, 59456479, 62714694, 66151459, 69776558, 73600313, 77633610, 81887931, 86375389, 91108760, 96101520, 101367883, 106922842, 112782213, 118962678, 125481832, 132358236, 139611467, 147262175, 155332142, 163844343, 172823012, 182293713, 192283408, 202820538, 213935103, 225658746, 238024845, 251068606, 264827165, 279339693, 294647508, 310794191, 327825712, 345790561, 364739883, 384727628, 405810702, 428049128, 451506220, 476248760, 502347192, 529875818, 558913012, 589541445, 621848316, 655925603, 691870326, 729784819, 769777027, 811960808, 856456260, 903390063, 952895838, 1005114529, 1060194805, 1118293480, 1179575962, 1244216724, 1312399800, 1384319309, 1460180007, 1540197871, 1624600714, 1713628833, 1807535693, 1906588648, 2011069705];
+
+        const formatNum = (num) => num.toLocaleString('en-US');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const tableBody = document.getElementById('expTableBody');
+            const startLvl = document.getElementById('startLvl');
+            const endLvl = document.getElementById('endLvl');
+            const currentExpInput = document.getElementById('currentExpInput');
+            const levelProgressPct = document.getElementById('levelProgressPct');
+            const levelProgressBar = document.getElementById('levelProgressBar');
+            const remainingExpText = document.getElementById('remainingExpText');
+            const calcResult = document.getElementById('calcResult');
+            const monsterSelect = document.getElementById('monsterSelect');
+            const customExpInput = document.getElementById('customMonsterExp');
+            const killResult = document.getElementById('killCountResult');
+            const nextDisplay = document.getElementById('nextLvlDisplay');
+            const searchInput = document.getElementById('searchInput');
+
+            // 渲染完整 200 等表格
+            function renderTable() {
+                let total = 0;
+                tableBody.innerHTML = expData.slice(1).map((exp, i) => {
+                    const lvl = i + 1;
+                    total += exp;
+                    return `
+                        <tr id="row-${lvl}">
+                            <td class="w-20 text-center font-black text-pink-300 italic text-sm">
+                                ${lvl}
+                            </td>
+                            <td class="flex-1 text-right pr-6 font-mono font-black text-[#5d4037] text-sm">
+                                ${lvl === 1 ? '--' : formatNum(exp)}
+                            </td>
+                            <td class="w-40 text-right pr-6 font-mono text-gray-300 text-[10px] hidden sm:table-cell">
+                                ${formatNum(total)}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            function updateAll() {
+                let s = parseInt(startLvl.value) || 1;
+                let e = parseInt(endLvl.value) || 1;
+                let curExp = parseInt(currentExpInput.value) || 0;
+                
+                if (s < 1) s = 1; if (e > 200) e = 200;
+                if (s >= 200) {
+                    levelProgressPct.innerText = "MAX";
+                    levelProgressBar.style.width = "100%";
+                    remainingExpText.innerText = "0";
+                    killResult.innerText = "0";
+                    calcResult.innerText = "0";
+                    return;
+                }
+
+                // 本級進度
+                const expNeededForNext = expData[s + 1];
+                nextDisplay.innerText = s + 1;
+                
+                let pct = ((curExp / expNeededForNext) * 100).toFixed(2);
+                if (pct > 100) pct = 100.00;
+                
+                levelProgressPct.innerText = pct + "%";
+                levelProgressBar.style.width = pct + "%";
+                
+                const remain = Math.max(0, expNeededForNext - curExp);
+                remainingExpText.innerText = formatNum(remain);
+
+                // 總額計算
+                let totalRemainSum = remain;
+                for (let i = s + 2; i <= e; i++) totalRemainSum += expData[i];
+                calcResult.innerText = formatNum(totalRemainSum);
+
+                // 擊殺數量
+                let mExp = (monsterSelect.value === "custom") ? (parseInt(customExpInput.value) || 0) : parseInt(monsterSelect.value);
+                if (mExp > 0) {
+                    killResult.innerText = formatNum(Math.ceil(remain / mExp));
+                } else {
+                    killResult.innerText = "0";
+                }
+            }
+
+            renderTable();
+            updateAll();
+
+            // 搜尋跳轉
+            searchInput.onchange = (e) => {
+                const lvl = parseInt(e.target.value);
+                const row = document.getElementById(`row-${lvl}`);
+                if (row) {
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    row.style.backgroundColor = "#fff9db";
+                    setTimeout(() => row.style.backgroundColor = "white", 2000);
+                }
+            };
+
+            // 監聽
+            startLvl.oninput = updateAll;
+            endLvl.oninput = updateAll;
+            currentExpInput.oninput = updateAll;
+            monsterSelect.onchange = () => {
+                if(monsterSelect.value !== "custom") customExpInput.value = monsterSelect.value;
+                updateAll();
+            };
+            customExpInput.oninput = () => {
+                monsterSelect.value = "custom";
+                updateAll();
+            };
+        });
+    </script>
+</body>
+</html>
+
